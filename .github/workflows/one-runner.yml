@@ -22,7 +22,7 @@ jobs:
         run: ci/ubuntu-install-packages
       - uses: Mergifyio/setup-cli@v1
         with:
-          mergify_cli_version: "2026.12.28"
+          mergify_cli_version: "2026.12.29"
       - name: Warm up, untimed
         continue-on-error: true
         run: |
@@ -50,7 +50,7 @@ jobs:
             echo "::endgroup::"
             tests=$(python3 -c 'import re,sys; print(sum(int(m.group(1))+int(m.group(2))+int(m.group(3)) for m in re.finditer(r"test result: \w+\. (\d+) passed; (\d+) failed; (\d+) ignored", open(sys.argv[1], errors="replace").read())))' "$log")
             compiled=$(grep -cE '^\s*Compiling ' "$log" || true)
-            step=$(python3 -c "print(f'{$end - $start:.0f}')")
+            step=$(python3 -c "print(f'{$end - $start:.2f}')")
             rows+=("| $i | $way | $step s | $tests | $compiled | $status |")
             echo "run $i, $way: step $step s, $tests tests, $compiled compiled, exit $status"
           done
